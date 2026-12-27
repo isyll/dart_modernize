@@ -78,8 +78,12 @@ final class Reporter {
   }
 
   /// Reports changes undone in memory because they introduced an error, keyed
-  /// by project-relative path, with the passes held back in each file.
-  void heldBack(Map<String, Set<String>> passesByFile) {
+  /// by project-relative path, with the passes held back in each file and,
+  /// in [errors], the first error each one would have caused.
+  void heldBack(
+    Map<String, Set<String>> passesByFile, {
+    Map<String, String> errors = const {},
+  }) {
     if (passesByFile.isEmpty) return;
     final noun = passesByFile.length == 1 ? 'file' : 'files';
     _out(
@@ -88,6 +92,7 @@ final class Reporter {
     );
     for (final MapEntry(:key, :value) in passesByFile.entries) {
       _out('  ${_bold(key)}  ${_dim('[${value.join(', ')}]')}');
+      if (errors[key] case final error?) _out('    ${_yellow('-')} $error');
     }
   }
 

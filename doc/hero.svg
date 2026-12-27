@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 582" width="760" height="582" role="img" aria-label="A 26-line Dart file shrinks to 12 lines">
+<style>
+text { font-family: "Fira Code", "JetBrains Mono", Consolas, Menlo, monospace; font-size: 14px; fill: #d9e2ec; white-space: pre }
+.keyword { fill: #7ab8ff } .type { fill: #6fdcc0 } .string { fill: #ffc56b }
+.kept { transform: translate(var(--x), var(--y)); animation: move 13s infinite cubic-bezier(.6, 0, .2, 1) }
+.gone { opacity: 0; animation: leave 13s infinite }
+.added { animation: arrive 13s infinite }
+.was { opacity: 0; animation: was 13s infinite }
+.note { font-family: system-ui, "Segoe UI", sans-serif; font-weight: 700; font-size: 30px; fill: #ff8a5c }
+.small { font-size: 13px; fill: #8296ab }
+.all { animation: loop 13s infinite }
+@keyframes move { 0%, 33% { transform: none } 45%, 97% { transform: translate(var(--x), var(--y)) } 97.1%, 100% { transform: none } }
+@keyframes leave { 0%, 14% { opacity: 1 } 19%, 28% { opacity: 1; fill: #ff6b4a } 34%, 97% { opacity: 0; fill: #ff6b4a } 97.1%, 100% { opacity: 1 } }
+@keyframes arrive { 0%, 42% { opacity: 0 } 48%, 97% { opacity: 1 } 97.1%, 100% { opacity: 0 } }
+@keyframes was { 0%, 36% { opacity: 1 } 40%, 97% { opacity: 0 } 97.1%, 100% { opacity: 1 } }
+@keyframes loop { 0%, 94% { opacity: 1 } 96.5%, 97.5% { opacity: 0 } 100% { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .kept, .gone, .added, .was, .all { animation: none } }
+</style>
+<rect width="760" height="582" rx="14" fill="#101722"/>
+<path d="M0 46H760" stroke="#223044"/>
+<g class="all">
+<text x="32.0" y="29" class="small">lib/track.dart</text>
+<text x="728.0" y="29" class="small was" text-anchor="end">26 lines</text>
+<text x="728.0" y="29" class="small added" text-anchor="end">12 lines</text>
+<text x="82.4" y="112" class="gone type" textLength="42" lengthAdjust="spacingAndGlyphs">Track</text>
+<text x="132.8" y="112" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="48.8" y="131" class="gone keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
+<text x="99.2" y="131" class="gone type" textLength="50.4" lengthAdjust="spacingAndGlyphs">String</text>
+<text x="158" y="131" class="gone" textLength="42" lengthAdjust="spacingAndGlyphs">title</text>
+<text x="200" y="131" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
+<text x="48.8" y="150" class="gone keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
+<text x="99.2" y="150" class="gone type" textLength="67.2" lengthAdjust="spacingAndGlyphs">Duration</text>
+<text x="174.8" y="150" class="gone" textLength="50.4" lengthAdjust="spacingAndGlyphs">length</text>
+<text x="225.2" y="150" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
+<text x="233.6" y="188" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">this</text>
+<text x="267.2" y="188" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="334.4" y="188" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">this</text>
+<text x="368" y="188" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="452" y="188" class="gone type" textLength="67.2" lengthAdjust="spacingAndGlyphs">Duration</text>
+<text x="32" y="207" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="233.6" y="245" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="65.6" y="283" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">case</text>
+<text x="107.6" y="283" class="gone type" textLength="33.6" lengthAdjust="spacingAndGlyphs">Mood</text>
+<text x="183.2" y="283" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">:</text>
+<text x="82.4" y="302" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
+<text x="183.2" y="302" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
+<text x="65.6" y="321" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">case</text>
+<text x="107.6" y="321" class="gone type" textLength="33.6" lengthAdjust="spacingAndGlyphs">Mood</text>
+<text x="183.2" y="321" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">:</text>
+<text x="82.4" y="340" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
+<text x="200" y="340" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
+<text x="48.8" y="359" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="401.6" y="416" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="48.8" y="435" class="gone keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
+<text x="99.2" y="435" class="gone" textLength="50.4" lengthAdjust="spacingAndGlyphs">tracks</text>
+<text x="158" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="242" y="435" class="gone keyword" textLength="16.8" lengthAdjust="spacingAndGlyphs">if</text>
+<text x="267.2" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
+<text x="275.6" y="435" class="gone" textLength="33.6" lengthAdjust="spacingAndGlyphs">next</text>
+<text x="317.6" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">!</text>
+<text x="326" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
+<text x="342.8" y="435" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">null</text>
+<text x="376.4" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">)</text>
+<text x="48.8" y="454" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
+<text x="107.6" y="454" class="gone" textLength="50.4" lengthAdjust="spacingAndGlyphs">tracks</text>
+<text x="158" y="454" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
+<text x="32" y="473" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="242" y="511" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
+<text x="48.8" y="530" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
+<text x="107.6" y="530" class="gone type" textLength="42" lengthAdjust="spacingAndGlyphs">Track</text>
+<text x="300.8" y="530" class="gone string" textLength="8.4" lengthAdjust="spacingAndGlyphs">'</text>
+<text x="317.6" y="530" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">+</text>
+<text x="32" y="549" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="32" y="74" class="kept keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">enum</text>
+<text x="74" y="74" class="kept type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">Mood</text>
+<text x="116" y="74" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">{</text>
+<text x="132.8" y="74" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">calm</text>
+<text x="166.4" y="74" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">,</text>
+<text x="183.2" y="74" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">loud</text>
+<text x="225.2" y="74" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">}</text>
+<text x="32" y="112" class="kept keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">class</text>
+<text x="48.8" y="188" class="kept keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">const</text>
+<text x="99.2" y="188" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">Track</text>
+<text x="141.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">(</text>
+<text x="149.6" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">{</text>
+<text x="158" y="188" class="kept keyword" textLength="67.2" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">required</text>
+<text x="275.6" y="188" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:100.8px;--y:-76px">title</text>
+<text x="317.6" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:100.8px;--y:-76px">,</text>
+<text x="376.4" y="188" class="kept" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="--x:184.8px;--y:-76px">length</text>
+<text x="435.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:184.8px;--y:-76px">=</text>
+<text x="519.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">.</text>
+<text x="527.6" y="188" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">zero</text>
+<text x="561.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">}</text>
+<text x="569.6" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">)</text>
+<text x="578" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">;</text>
+<text x="32" y="245" class="kept type" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">String</text>
+<text x="90.8" y="245" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">label</text>
+<text x="132.8" y="245" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">(</text>
+<text x="141.2" y="245" class="kept type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">Mood</text>
+<text x="183.2" y="245" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">mood</text>
+<text x="216.8" y="245" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">)</text>
+<text x="48.8" y="264" class="kept keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">switch</text>
+<text x="107.6" y="264" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">(</text>
+<text x="116" y="264" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">mood</text>
+<text x="149.6" y="264" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">)</text>
+<text x="166.4" y="264" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">{</text>
+<text x="141.2" y="283" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-92.4px;--y:-114px">.</text>
+<text x="149.6" y="283" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:-92.4px;--y:-114px">calm</text>
+<text x="141.2" y="302" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-133px">'</text>
+<text x="149.6" y="302" class="kept string" textLength="25.2" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-133px">shh</text>
+<text x="174.8" y="302" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-133px">'</text>
+<text x="141.2" y="321" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-92.4px;--y:-133px">.</text>
+<text x="149.6" y="321" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:-92.4px;--y:-133px">loud</text>
+<text x="141.2" y="340" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-152px">'</text>
+<text x="149.6" y="340" class="kept string" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-152px">party</text>
+<text x="191.6" y="340" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-152px">'</text>
+<text x="32" y="378" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">}</text>
+<text x="32" y="416" class="kept type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">List</text>
+<text x="65.6" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">&lt;</text>
+<text x="74" y="416" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">Track</text>
+<text x="116" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">&gt;</text>
+<text x="132.8" y="416" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">queue</text>
+<text x="174.8" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">(</text>
+<text x="183.2" y="416" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">Track</text>
+<text x="233.6" y="416" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">first</text>
+<text x="275.6" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">,</text>
+<text x="292.4" y="416" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">Track</text>
+<text x="334.4" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">?</text>
+<text x="351.2" y="416" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">next</text>
+<text x="384.8" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">)</text>
+<text x="174.8" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:252px;--y:-190px">[</text>
+<text x="183.2" y="435" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:252px;--y:-190px">first</text>
+<text x="225.2" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:252px;--y:-190px">,</text>
+<text x="393.2" y="435" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:109.2px;--y:-190px">next</text>
+<text x="426.8" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:109.2px;--y:-190px">]</text>
+<text x="435.2" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:109.2px;--y:-190px">;</text>
+<text x="32" y="511" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">Track</text>
+<text x="82.4" y="511" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">intro</text>
+<text x="124.4" y="511" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">(</text>
+<text x="132.8" y="511" class="kept type" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">String</text>
+<text x="191.6" y="511" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">name</text>
+<text x="225.2" y="511" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">)</text>
+<text x="149.6" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">(</text>
+<text x="158" y="530" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">title</text>
+<text x="200" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">:</text>
+<text x="216.8" y="530" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">'</text>
+<text x="225.2" y="530" class="kept string" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">Intro</text>
+<text x="275.6" y="530" class="kept string" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">by</text>
+<text x="334.4" y="530" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:126px;--y:-247px">name</text>
+<text x="368" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:134.4px;--y:-247px">)</text>
+<text x="376.4" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:134.4px;--y:-247px">;</text>
+<text x="267.2" y="112" class="added keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
+<text x="317.6" y="112" class="added type" textLength="50.4" lengthAdjust="spacingAndGlyphs">String</text>
+<text x="435.2" y="112" class="added keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
+<text x="485.6" y="112" class="added type" textLength="67.2" lengthAdjust="spacingAndGlyphs">Duration</text>
+<text x="233.6" y="150" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
+<text x="99.2" y="169" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
+<text x="166.4" y="169" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
+<text x="99.2" y="188" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
+<text x="183.2" y="188" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
+<text x="40.4" y="207" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
+<text x="401.6" y="245" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
+<text x="494" y="245" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">?</text>
+<text x="242" y="283" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
+<text x="267.2" y="283" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
+<text x="275.6" y="283" class="added keyword" textLength="25.2" lengthAdjust="spacingAndGlyphs">new</text>
+<text x="452" y="283" class="added string" textLength="8.4" lengthAdjust="spacingAndGlyphs">$</text>
+<text x="494" y="283" class="added string" textLength="8.4" lengthAdjust="spacingAndGlyphs">'</text>
+<g class="added">
+<text x="32.0" y="435.0" class="note">This space used to be code.</text>
+</g>
+</g>
+</svg>
