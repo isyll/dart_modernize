@@ -68,7 +68,7 @@ const _flutter = _Scene(
   noteSize: 34,
   room: 120,
   sweep: 1.9,
-  loop: 8.5,
+  loop: 5.8,
   before: r'''
 Widget card(String title, {bool wide = false}) => Container(
   alignment: Alignment.centerLeft,
@@ -103,7 +103,7 @@ const _coffee = _Scene(
   noteSize: 32,
   room: 100,
   sweep: 1.5,
-  loop: 8,
+  loop: 5.2,
   before: r'''
 String release(Coffee? coffee) {
   if (coffee != null) {
@@ -243,11 +243,13 @@ class const _Scene({
   final int noteSize = 42,
   final double room = 14,
   final double sweep = 2.6,
-  final double loop = 10.5,
+  final double loop = 6.8,
 }) {
   double get height => _lineY(_split(before).length) + room;
 
-  /// When the scene starts going back to its first frame.
+  /// When the scene starts going back to its first frame. The result stays up
+  /// for about two and a half seconds: long enough to read, short enough that
+  /// nobody takes it for a still image.
   double get rewind => loop - 0.9;
 
   String draw() {
@@ -328,7 +330,11 @@ class const _Scene({
     final scale = removals.isEmpty
         ? after.trimRight().length / before.trimRight().length
         : afterLines / beforeLines;
-    css.writeln(_impact(settled + 0.3, scale.toStringAsFixed(3)));
+    css
+      ..writeln(_impact(settled + 0.3, scale.toStringAsFixed(3)))
+      ..writeln(_blink(settled + 0.3));
+    final caretX = _left + _split(after).last.length * _charWidth + 3;
+    final caretY = _lineY(afterLines - 1) - 12;
     final noteY = (_lineY(afterLines - 1) + pile.top + noteSize * 0.7) / 2;
     final (w, h) = (_number(_width), _number(height));
 
@@ -337,7 +343,7 @@ class const _Scene({
 <style>
 text { --c: #d9e2ec; font-family: "Fira Code", "JetBrains Mono", Consolas, Menlo, monospace; font-size: 14px; fill: var(--c); white-space: pre }
 .keyword { --c: #7ab8ff } .type { --c: #6fdcc0 } .string { --c: #ffc56b } .number { --c: #46586c }
-.kept, .gone, .added, .count, .note, .beam, .bar, .even, .odd, .all { animation: ${_number(loop)}s infinite both }
+.kept, .gone, .added, .count, .note, .caret, .beam, .bar, .even, .odd, .all { animation: ${_number(loop)}s infinite both }
 .kept { transform: translate(var(--x), var(--y)) }
 .gone, .note { transform-box: fill-box; transform-origin: center }
 .gone { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a }
@@ -345,6 +351,7 @@ text { --c: #d9e2ec; font-family: "Fira Code", "JetBrains Mono", Consolas, Menlo
 .count { --c: #8296ab; font-size: 13px; opacity: 0; animation-timing-function: step-end }
 .last { --c: #6fdcc0; font-weight: 700; opacity: 1 }
 .note { --c: #ff8a5c; font-family: system-ui, "Segoe UI", sans-serif; font-weight: 800; font-size: ${noteSize}px; letter-spacing: -.5px; animation-name: note }
+.caret { fill: #ff8a5c; animation-name: caret }
 .beam { opacity: 0; animation-name: beam }
 .bar { transform: scaleX(${scale.toStringAsFixed(3)}); fill: #6fdcc0; animation-name: bar }
 .even { animation-name: even } .odd { animation-name: odd } .all { animation-name: shake }
@@ -364,6 +371,7 @@ $code<g class="even">
 ${heap[0]}</g>
 <g class="odd">
 ${heap[1]}</g>
+<rect class="caret" x="${_number(caretX)}" y="${_number(caretY)}" width="8" height="16"/>
 <text x="${_number(_width / 2)}" y="${_number(noteY)}" class="note" text-anchor="middle">$note</text>
 </g>
 <g class="beam"><rect y="-90" width="$w" height="90" fill="url(#trail)"/><rect y="-1" width="$w" height="2" fill="#ffb08f"/></g>
@@ -381,6 +389,15 @@ ${heap[1]}</g>
     rewind + 0.25: 'opacity: 0; fill: var(--c)',
     loop: 'opacity: 0; fill: var(--c)',
   });
+
+  /// A caret after the last line, so the result never looks frozen.
+  String _blink(double time) => _keyframes('caret', {
+    0: 'opacity: 0',
+    for (var i = 0; time + i * 0.4 < rewind; i++)
+      time + i * 0.4: 'opacity: ${i.isEven ? 1 : 0}',
+    rewind: 'opacity: 0',
+    loop: 'opacity: 0',
+  }, timing: 'step-end');
 
   String _count(String name, double from, double? to) => _keyframes(name, {
     0: 'opacity: ${from == 0 ? 1 : 0}',
