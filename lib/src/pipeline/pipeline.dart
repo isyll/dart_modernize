@@ -378,6 +378,7 @@ final class const ModernizePipeline({
     final files = _dartFiles(filter);
     final changedPaths = <String>{};
     final stepsByFile = <String, Set<String>>{};
+    final heldFixes = <String, String>{};
     void record(String step, Iterable<String> paths) {
       for (final path in paths) {
         changedPaths.add(path);
@@ -397,7 +398,14 @@ final class const ModernizePipeline({
       final before = _snapshot(files);
       await _runProcess(sdk.dartExecutable, ['fix', '--apply', options.path]);
       _restore(excludedBefore);
-      return _changedSince(before);
+      final changed = _changedSince(before);
+      if (!options.verify || changed.isEmpty) return changed;
+      final broken = await _undoBrokenFixes(analyzer, before, changed);
+      heldFixes.addAll(broken);
+      return [
+        for (final path in changed)
+          if (!broken.containsKey(path)) path,
+      ];
     }
 
     reporter.finalizing();
@@ -507,6 +515,7 @@ final class const ModernizePipeline({
       counts: counts,
       changedPaths: changedPaths,
       stepsByFile: stepsByFile,
+      heldFixes: heldFixes,
     );
   }
 
@@ -748,6 +757,7 @@ final class const ModernizePipeline({
       ),
     );
     _reportHeldBack(result);
+    reporter.fixesHeldBack(fin.heldFixes.values);
   }
 
   void _reportHeldBack(TransformResult result) => reporter.heldBack(
@@ -963,6 +973,51 @@ final class const ModernizePipeline({
     return modified == content ? null : modified;
   }
 
+  /// Puts back each file in [changed] that `dart fix` left with a new error,
+  /// and returns those files with their first error.
+  ///
+  /// A fix can move code to a package the project does not depend on, as
+  /// Flutter's own does for `material.dart`. Without this the final check would
+  /// take the whole file back, with everything the other passes did to it.
+  Future<Map<String, String>> _undoBrokenFixes(
+    ProjectAnalyzer analyzer,
+    Map<String, String> before,
+    List<String> changed,
+  ) async {
+    Future<Map<String, List<String>>> errors() async {
+      await analyzer.applyStagedChanges();
+      return await analyzer.errors();
+    }
+
+    for (final path in changed) {
+      analyzer.stage(path, before[path]!);
+    }
+    final baseline = await errors();
+    for (final path in changed) {
+      analyzer.stage(path, File(path).readAsStringSync());
+    }
+
+    final broken = <String, String>{};
+    while (broken.length < changed.length) {
+      final current = await errors();
+      final found = {
+        for (final path in changed)
+          if (!broken.containsKey(path))
+            path: ?newSignatures(
+              baseline[path] ?? const [],
+              current[path] ?? const [],
+            ).firstOrNull,
+      };
+      if (found.isEmpty) break;
+      for (final path in found.keys) {
+        File(path).writeAsStringSync(before[path]!);
+        analyzer.stage(path, before[path]!);
+      }
+      broken.addAll(found);
+    }
+    return broken;
+  }
+
   /// Raises the SDK constraint to the tool's floor, refreshes the package
   /// config, and removes the `final` and `var` modifiers Dart 3.13 rejects on
   /// ordinary parameters, so the project compiles before any pass runs.
@@ -1018,6 +1073,10 @@ final class const _FinalizeResult({
   final Map<String, int> counts = const {},
   final Set<String> changedPaths = const {},
   final Map<String, Set<String>> stepsByFile = const {},
+
+  /// Files `dart fix` broke, put back as they were before it, with the first
+  /// error of each.
+  final Map<String, String> heldFixes = const {},
 });
 
 /// One file's organize-imports / sort-members result.

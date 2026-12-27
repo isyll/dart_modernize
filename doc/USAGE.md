@@ -239,7 +239,7 @@ The habit that works best: clean tree, `--dry-run`, read the diff, run it, commi
 1. **Validate.** Checks that there's a `pubspec.yaml` with an SDK constraint that requires Dart `3.13.0` or newer.
 2. **Resolve.** Loads your project with full type information.
 3. **Transform.** Runs the passes in groups, in a fixed order. Each group finishes before the next starts, so a pass can build on what an earlier one wrote, and is checked for new errors before the next one starts. The [ordering notes](ORDERING.md) explain why each pass sits where it does.
-4. **Finalize.** Runs `dart fix`, organizes imports, sorts members, moves constructors first, then `dart format` over the files it changed.
+4. **Finalize.** Runs `dart fix` (its change to a file is left out if the file would no longer compile), organizes imports, sorts members, moves constructors first, then `dart format` over the files it changed.
 5. **Verify.** Runs `dart analyze` over the whole project and reverts the changes behind any new error.
 
 `--verbose` prints how long each group took.

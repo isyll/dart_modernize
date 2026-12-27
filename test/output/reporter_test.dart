@@ -31,6 +31,33 @@ void main() {
       );
     });
 
+    test('fixesHeldBack: counts the files that share an error', () {
+      final out = StringBuffer();
+      makeNoColor(out: out)
+        ..fixesHeldBack(const [])
+        ..fixesHeldBack(const ['a: One.', 'b: Two.', 'a: One.']);
+      expect(
+        out.toString(),
+        '! Left out what dart fix changed in 3 files, it would not compile. '
+        'Every other change was kept:\n'
+        '  - a: One. (2 files)\n'
+        '  - b: Two. (1 file)\n',
+      );
+    });
+
+    test('verificationReverted: names switches that exist', () {
+      final err = StringBuffer();
+      makeNoColor(err: err).verificationReverted(
+        {
+          'lib/a.dart': ['a: One.'],
+        },
+        passes: {
+          'lib/a.dart': {'cascades', 'dart format'},
+        },
+      );
+      expect(err.toString(), contains('with --no-cascades --no-format.'));
+    });
+
     test('renderDiff: no ANSI escape codes in output', () {
       final out = StringBuffer();
       final diffText = unifiedDiff(

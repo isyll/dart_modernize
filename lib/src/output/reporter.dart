@@ -77,6 +77,26 @@ final class Reporter {
     }
   }
 
+  /// Reports the files whose `dart fix` changes were left out because they no
+  /// longer compiled. [errors] holds the first error of each file; files with
+  /// the same one are counted together.
+  void fixesHeldBack(Iterable<String> errors) {
+    if (errors.isEmpty) return;
+    final counts = <String, int>{};
+    for (final error in errors) {
+      counts[error] = (counts[error] ?? 0) + 1;
+    }
+    String files(int count) => count == 1 ? '1 file' : '$count files';
+    _out(
+      '${_yellow('!')} Left out what dart fix changed in '
+      '${files(errors.length)}, it would not compile. Every other change was '
+      'kept:',
+    );
+    for (final MapEntry(:key, :value) in counts.entries) {
+      _out('  ${_yellow('-')} $key ${_dim('(${files(value)})')}');
+    }
+  }
+
   /// Reports changes undone in memory because they introduced an error, keyed
   /// by project-relative path, with the passes held back in each file and,
   /// in [errors], the first error each one would have caused.
@@ -286,7 +306,7 @@ final class Reporter {
       _dim(
         'Every other change was kept. '
         '${skip.isEmpty ? '' : 'To leave these files alone next time, re-run '
-                  'with ${skip.map((n) => '--no-$n').join(' ')}.'}',
+                  'with ${skip.map(_skipFlag).join(' ')}.'}',
       ),
     );
   }
@@ -347,6 +367,10 @@ final class Reporter {
     const line = '────────────────────────────────────────────────────────';
     return _dim(line);
   }
+
+  /// The switch that turns off [pass], named as the report names it.
+  String _skipFlag(String pass) =>
+      pass == 'dart format' ? '--no-format' : '--no-$pass';
 
   void _writeDiff(String diffText) {
     // Remove trailing newline before splitting so writeln produces the same
