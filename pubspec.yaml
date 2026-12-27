@@ -4,6 +4,8 @@ version: 0.13.0
 repository: https://github.com/isyll/dart_modernize
 homepage: https://github.com/isyll/dart_modernize
 issue_tracker: https://github.com/isyll/dart_modernize/issues
+funding:
+  - https://github.com/sponsors/isyll
 
 environment:
   sdk: ">=3.13.0 <4.0.0"
