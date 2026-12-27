@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.1
+
+The tool itself is unchanged.
+
+- Added a sponsor link on GitHub and pub.dev. The maintainer's coffee is currently null.
+- The README animations replay sooner.
+
 ## 0.13.0
 
 Checked on Dart 3.14 by running the tool over real projects, including a 300-file Flutter workspace. The minimum SDK stays at 3.13.0.
