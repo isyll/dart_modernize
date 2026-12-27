@@ -4,6 +4,7 @@
 
 Checked on Dart 3.14 by running the tool over real projects, including a 300-file Flutter workspace. The minimum SDK stays at 3.13.0.
 
+- `dot-shorthands` now also shortens through a parent class that forwards to the same object, which covers Flutter's geometry classes: `alignment: Alignment.centerLeft` becomes `.centerLeft`, `padding: EdgeInsets.all(8)` becomes `.all(8)`, and `borderRadius: BorderRadius.circular(20)` becomes `.circular(20)`. A member that only shares the name is left alone.
 - `dot-shorthands` now writes the import prefix when it adds an element type to a list: `[pw.Container()]` becomes `<pw.Container>[.new()]`. It used to write `<Container>`, which did not compile, so the change was held back and the file kept its long form. A list whose type cannot be named in the file is left alone.
 - When a change is held back, the report now shows the error it would have caused.
 - The test suite now runs on Dart 3.13 as well as on the current stable.

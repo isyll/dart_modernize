@@ -26,7 +26,14 @@ import '../type_reference.dart';
 /// `==`, either side of `??`, switch cases and patterns.
 ///
 /// Nothing happens where the context is not exact: `var`, `dynamic`, `Object`,
-/// a supertype, an inferred type variable, or the left of `==`.
+/// an inferred type variable, or the left of `==`.
+///
+/// A supertype counts only when it declares a member of the same name that
+/// leads to the very same object, as Flutter's geometry classes do:
+/// `alignment: Alignment.centerLeft` becomes `.centerLeft` because
+/// `AlignmentGeometry.centerLeft` is a constant with the same value, and
+/// `borderRadius: BorderRadius.circular(8)` becomes `.circular(8)` because
+/// `BorderRadiusGeometry.circular` redirects to it.
 ///
 /// The head of a chain counts too. In `DateTime.now().toUtc()` the head is
 /// checked against the context of the whole chain, so
@@ -283,7 +290,10 @@ class _DotShorthandsVisitor(
   ) {
     if (!constructors) return null;
     final written = node.staticType;
-    if (written == null || !_sameType(context, written)) return null;
+    if (written == null) return null;
+    if (!_sameType(context, written) && !_supertypeRedirectsTo(node, context)) {
+      return null;
+    }
 
     final constructorName = node.constructorName;
     final name = constructorName.name;
@@ -748,7 +758,11 @@ class _DotShorthandsVisitor(
     final member = node.propertyName.element;
     if (!_isStaticMember(member)) return null;
 
-    if (context is! InterfaceType || context.element != type) return null;
+    if (context is! InterfaceType) return null;
+    if (context.element != type &&
+        !_supertypeHasSameConstant(node, member, context)) {
+      return null;
+    }
 
     return .new(offset: target.offset, length: target.length, replacement: '');
   }
@@ -873,6 +887,98 @@ class _DotShorthandsVisitor(
     return true;
   }
 
+  /// Whether [node] is what a selector is applied to (`node.x`, `node[i]`,
+  /// `node!`). Going through a supertype there would change the type the
+  /// selector sees.
+  bool _isSelectorTarget(Expression node) => switch (node.parent) {
+    MethodInvocation(:final target) => identical(target, node),
+    PropertyAccess(:final target) => identical(target, node),
+    IndexExpression(:final target) => identical(target, node),
+    PostfixExpression() => true,
+    _ => false,
+  };
+
+  /// Whether [node] sits inside the declaration of [element]. There
+  /// `static const Base zero = Sub.zero;` would become `= .zero`, a constant
+  /// defined by itself.
+  bool _isInside(Expression node, InterfaceElement element) =>
+      node
+          .thisOrAncestorOfType<ClassDeclaration>()
+          ?.declaredFragment
+          ?.element ==
+      element;
+
+  /// Whether both constructors take the same parameters, so any call to one is
+  /// a valid call to the other.
+  bool _sameParameters(ConstructorElement a, ConstructorElement b) {
+    final left = a.formalParameters;
+    final right = b.formalParameters;
+    if (left.length != right.length) return false;
+    for (final (index, parameter) in left.indexed) {
+      final other = parameter.isNamed
+          ? right
+                .where((p) => p.isNamed && p.name == parameter.name)
+                .firstOrNull
+          : right[index];
+      if (other == null ||
+          other.isNamed != parameter.isNamed ||
+          other.isRequired != parameter.isRequired ||
+          other.type != parameter.type) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /// Whether [context], a supertype of the class [member] belongs to, declares
+  /// a constant of the same name with the same value.
+  bool _supertypeHasSameConstant(
+    Expression node,
+    Element? member,
+    InterfaceType context,
+  ) {
+    if (_isSelectorTarget(node) || _isInside(node, context.element)) {
+      return false;
+    }
+    final written = member is GetterElement ? member.variable : member;
+    if (written is! FieldElement || !written.isConst) return false;
+    final name = written.name;
+    if (name == null || written.isPrivate) return false;
+
+    final declared = context.element.getField(name);
+    if (declared == null || !declared.isStatic || !declared.isConst) {
+      return false;
+    }
+    final value = written.computeConstantValue();
+    return value != null && value == declared.computeConstantValue();
+  }
+
+  /// Whether [context], a supertype of the class [node] creates, declares a
+  /// factory of the same name that redirects to the constructor [node] calls.
+  ///
+  /// An unnamed constructor never counts: `.new('a')` for `ValueKey('a')` in a
+  /// `Key` context would hide which class is created.
+  bool _supertypeRedirectsTo(
+    InstanceCreationExpression node,
+    DartType context,
+  ) {
+    if (_isSelectorTarget(node)) return false;
+    final written = node.constructorName.element;
+    final name = node.constructorName.name?.name;
+    if (written == null || name == null || written.isPrivate) return false;
+    if (context is! InterfaceType || context.typeArguments.isNotEmpty) {
+      return false;
+    }
+    if (written.enclosingElement.typeParameters.isNotEmpty) return false;
+    if (_isInside(node, context.element)) return false;
+
+    final declared = context.element.getNamedConstructor(name);
+    return declared != null &&
+        declared.redirectedConstructor == written &&
+        (declared.isConst || !node.isConst) &&
+        _sameParameters(declared, written);
+  }
+
   /// `TypeName.staticField` / `EnumName.value` → `.staticField` / `.value`.
   ///
   /// A generic owner (`Foo<T>.staticField`) is fine: a static member never uses
@@ -885,7 +991,11 @@ class _DotShorthandsVisitor(
     final member = node.identifier.element;
     if (!_isStaticMember(member)) return null;
 
-    if (context is! InterfaceType || context.element != prefix) return null;
+    if (context is! InterfaceType) return null;
+    if (context.element != prefix &&
+        !_supertypeHasSameConstant(node, member, context)) {
+      return null;
+    }
 
     // Drop the leading `TypeName`, keeping the `.member` that follows.
     return .new(

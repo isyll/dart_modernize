@@ -189,6 +189,24 @@ Duration remaining(DateTime expiry) => expiry.difference(.now().toUtc());
 Color first() => .values.first;
 ```
 
+It also works when the parameter asks for a parent class, as long as that parent has the same member and it leads to the same object. Flutter's geometry classes are made that way:
+
+```dart
+// before
+Container(
+  alignment: Alignment.centerLeft,
+  padding: const EdgeInsets.all(8),
+  decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
+)
+
+// after
+Container(
+  alignment: .centerLeft,
+  padding: const .all(8),
+  decoration: BoxDecoration(borderRadius: .circular(20)),
+)
+```
+
 It works inside collections, records, patterns, and factory constructors too:
 
 ```dart
