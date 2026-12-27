@@ -116,7 +116,7 @@ final class StageRunner({
   ///
   /// Mutates [pending] (the passes applied to each file) and records what was
   /// taken back in [heldBack], with the first error each file caused in
-  /// [errors].
+  /// [errors]. An error in the file itself is kept over one in another file.
   Future<void> _check(
     Map<String, _StagedFile> pending,
     Map<String, List<String>> before,
@@ -139,7 +139,11 @@ final class StageRunner({
             : graph.suspectsFor(path, active);
         for (final cause in causes) {
           culprits.add(cause);
-          errors.putIfAbsent(cause, () => error);
+          if (cause == path) {
+            errors[cause] = error;
+          } else {
+            errors.putIfAbsent(cause, () => error);
+          }
         }
       }
       if (culprits.isEmpty) break;
