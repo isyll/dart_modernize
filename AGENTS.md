@@ -53,7 +53,7 @@ doc/
   PASSES.md                          every pass, before and after
   USAGE.md                           options, settings, skipped files, safety
   ORDERING.md                        pass stages and finalize order
-  hero.svg, flutter.svg              README animations, drawn by tool/hero.dart
+  hero.svg, flutter.svg, coffee.svg  README animations, drawn by tool/hero.dart
 tool/
   hero.dart                          draws the README animations in doc/
   campaign.dart                      runs the tool over a real project, fails on breakage

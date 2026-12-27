@@ -86,6 +86,16 @@ dart_modernize:
     - lib/legacy/**
 ```
 
+## Keep the maintainer non-null
+
+<div align="center">
+
+<a href="https://github.com/sponsors/isyll"><img src="https://raw.githubusercontent.com/isyll/dart_modernize/main/doc/coffee.svg" width="760" alt="A function that drinks a coffee if there is one shrinks from 7 lines to 5, above the words: coffee is currently null."></a>
+
+</div>
+
+This tool is free. If it saved you an afternoon of find and replace, you can [fix that null](https://github.com/sponsors/isyll).
+
 ## The long version
 
 - [Every pass](doc/PASSES.md), before and after

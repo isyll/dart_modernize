@@ -1,4 +1,5 @@
-/// Draws the animations of the README: `doc/hero.svg` and `doc/flutter.svg`.
+/// Draws the animations of the README: `doc/hero.svg`, `doc/flutter.svg` and
+/// `doc/coffee.svg`.
 ///
 /// ```sh
 /// dart run tool/hero.dart
@@ -96,6 +97,31 @@ Widget card(String title, {bool wide = false}) => Container(
 ''',
 );
 
+const _coffee = _Scene(
+  file: 'maintainer.dart',
+  note: 'coffee is currently null.',
+  noteSize: 32,
+  room: 100,
+  sweep: 1.5,
+  loop: 8,
+  before: r'''
+String release(Coffee? coffee) {
+  if (coffee != null) {
+    coffee.drink();
+  }
+  final mood = coffee == null ? 'asleep' : 'awake';
+  return 'Maintainer is ' + mood;
+}
+''',
+  after: r'''
+String release(Coffee? coffee) {
+  coffee?.drink();
+  final mood = coffee == null ? 'asleep' : 'awake';
+  return 'Maintainer is $mood';
+}
+''',
+);
+
 const _charWidth = 8.4;
 const _lineHeight = 19.0;
 const _gutter = 38.0;
@@ -112,6 +138,7 @@ const _keywords = {
 void main() {
   File('doc/hero.svg').writeAsStringSync(_hero.draw());
   File('doc/flutter.svg').writeAsStringSync(_flutter.draw());
+  File('doc/coffee.svg').writeAsStringSync(_coffee.draw());
 }
 
 /// The longest common subsequence of the two token lists, as matched pairs.
