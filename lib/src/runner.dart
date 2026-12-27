@@ -8,7 +8,7 @@ import 'modernize_exception.dart';
 import 'output/reporter.dart';
 import 'pipeline/pipeline.dart';
 
-const _version = '0.12.0';
+const _version = '0.13.0';
 
 /// Entry point for the `dart_modernize` CLI.
 ///

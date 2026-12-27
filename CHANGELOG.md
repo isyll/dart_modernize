@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.0
+
+Checked on Dart 3.14 by running the tool over real projects, including a 300-file Flutter workspace. The minimum SDK stays at 3.13.0.
+
+- `dot-shorthands` now writes the import prefix when it adds an element type to a list: `[pw.Container()]` becomes `<pw.Container>[.new()]`. It used to write `<Container>`, which did not compile, so the change was held back and the file kept its long form. A list whose type cannot be named in the file is left alone.
+- When a change is held back, the report now shows the error it would have caused.
+- The test suite now runs on Dart 3.13 as well as on the current stable.
+- Updated to `analyzer` 14.8.
+
 ## 0.12.0
 
 Fixes found by running the tool over eleven real projects, the Dart 3.13 syntax that was still missing, and a pipeline that can no longer leave code that does not compile. The minimum SDK stays at 3.13.0.

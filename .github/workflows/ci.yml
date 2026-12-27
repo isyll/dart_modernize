@@ -23,6 +23,11 @@ concurrency:
 
 jobs:
   test:
+    # The oldest SDK the package supports, and the current stable.
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: ['3.13.7', stable]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -31,14 +36,14 @@ jobs:
 
       - uses: dart-lang/setup-dart@v1.9.0
         with:
-          sdk: stable
+          sdk: ${{ matrix.sdk }}
 
       - name: Cache pub dependencies
         uses: actions/cache@v6
         with:
           path: ~/.pub-cache
-          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: pub-${{ runner.os }}-
+          key: pub-${{ runner.os }}-${{ matrix.sdk }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-${{ matrix.sdk }}-
 
       - run: dart pub get
       # Golden fixtures hold deliberately unformatted code, so skip them.

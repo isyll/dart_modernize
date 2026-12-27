@@ -101,6 +101,7 @@ void main() {
         (path) => p.basename(path) == 'pair.dart',
       );
       expect(result.heldBack[pairPath], {'rename-pair'});
+      expect(result.heldBackErrors[pairPath], contains('Pair'));
       expect(result.finalContent[pairPath], '$pair// seen\n');
       expect(result.passesByFile[pairPath], {'annotate'});
     },
@@ -114,6 +115,7 @@ void main() {
       [const _Annotate()],
     ], check: true);
     expect(result.heldBack, isEmpty);
+    expect(result.heldBackErrors, isEmpty);
     expect(result.changedFiles, hasLength(1));
   });
 }

@@ -989,7 +989,7 @@ Some files are never touched, and you can add more.
 
 ## 📋 Requirements
 
-Dart SDK `3.13.0` or newer.
+Dart SDK `3.13.0` or newer. Every release is tested on Dart 3.13 and on the current stable, 3.14.
 
 The floor is 3.13 because that's where primary constructors became stable, and one of the passes writes them. The tool refuses to run on a project whose SDK constraint allows anything older, instead of producing code that can't compile.
 

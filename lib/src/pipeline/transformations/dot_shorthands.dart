@@ -6,6 +6,7 @@ import 'package:analyzer/dart/element/type.dart';
 
 import '../../engine/source_edit.dart';
 import '../transformation.dart';
+import '../type_reference.dart';
 
 /// Collapses a redundant type name into a dot shorthand, when the context type
 /// already says what the type is.
@@ -66,14 +67,16 @@ final class DotShorthands implements Transformation {
 
   @override
   Future<List<SourceEdit>> editsFor(ResolvedUnitResult unit) async {
-    final visitor = _DotShorthandsVisitor(constructors: constructors);
+    final visitor = _DotShorthandsVisitor(unit, constructors: constructors);
     unit.unit.accept(visitor);
     return visitor.edits;
   }
 }
 
-class _DotShorthandsVisitor({required final bool constructors})
-    extends RecursiveAstVisitor<void> {
+class _DotShorthandsVisitor(
+  final ResolvedUnitResult unit, {
+  required final bool constructors,
+}) extends RecursiveAstVisitor<void> {
   final edits = <SourceEdit>[];
 
   @override
@@ -149,11 +152,14 @@ class _DotShorthandsVisitor({required final bool constructors})
 
     if (!_anyElementCollapses(node.elements, elementType)) return;
 
+    final typeText = typeTextInScope(unit, elementType);
+    if (typeText == null) return;
+
     edits.add(
       .new(
         offset: node.leftBracket.offset,
         length: 0,
-        replacement: '<${elementType.getDisplayString()}>',
+        replacement: '<$typeText>',
       ),
     );
   }
@@ -632,7 +638,8 @@ class _DotShorthandsVisitor({required final bool constructors})
   };
 
   /// Element type of a list literal: downward context, else explicit `<T>`,
-  /// else the type inferred from its own elements.
+  /// else the type inferred from its own elements, as long as it can be written
+  /// in this file: [_annotateInferredList] has to spell it out.
   DartType? _listElementType(ListLiteral list) {
     final downward = _contextType(list);
     if (downward is InterfaceType &&
@@ -647,9 +654,11 @@ class _DotShorthandsVisitor({required final bool constructors})
     }
 
     final inferred = list.staticType;
-    return inferred is InterfaceType && inferred.typeArguments.length == 1
-        ? inferred.typeArguments.first
-        : null;
+    if (inferred is! InterfaceType || inferred.typeArguments.length != 1) {
+      return null;
+    }
+    final elementType = inferred.typeArguments.first;
+    return typeTextInScope(unit, elementType) == null ? null : elementType;
   }
 
   /// Key/value types of a map literal when they are known from a downward

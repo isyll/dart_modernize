@@ -39,6 +39,7 @@ final class StageRunner({
     final finalContent = <String, String>{};
     final passesByFile = <String, Set<String>>{};
     final heldBack = <String, Set<String>>{};
+    final heldBackErrors = <String, String>{};
     final pinned = <String>{};
     var graphBuilt = false;
 
@@ -78,7 +79,7 @@ final class StageRunner({
         analyzer.stage(key, value.content);
       }
       if (checkEachStage && pending.isNotEmpty) {
-        await _check(pending, errorsBefore, heldBack);
+        await _check(pending, errorsBefore, heldBack, heldBackErrors);
       }
 
       for (final MapEntry(:key, :value) in pending.entries) {
@@ -106,6 +107,7 @@ final class StageRunner({
       finalContent: finalContent,
       passesByFile: passesByFile,
       heldBack: heldBack,
+      heldBackErrors: heldBackErrors,
       pinned: pinned.toList()..sort(),
     );
   }
@@ -113,11 +115,13 @@ final class StageRunner({
   /// Takes back the edits of this stage that introduced an error.
   ///
   /// Mutates [pending] (the passes applied to each file) and records what was
-  /// taken back in [heldBack].
+  /// taken back in [heldBack], with the first error each file caused in
+  /// [errors].
   Future<void> _check(
     Map<String, _StagedFile> pending,
     Map<String, List<String>> before,
     Map<String, Set<String>> heldBack,
+    Map<String, String> errors,
   ) async {
     final suspects = <String>{};
     for (var round = 0; round < _maxRounds; round++) {
@@ -129,11 +133,13 @@ final class StageRunner({
           if (value.applied.isNotEmpty) key,
       };
       final culprits = <String>{};
-      for (final path in regressed) {
-        if (active.contains(path)) {
-          culprits.add(path);
-        } else {
-          culprits.addAll(graph.suspectsFor(path, active));
+      for (final MapEntry(key: path, value: error) in regressed.entries) {
+        final causes = active.contains(path)
+            ? [path]
+            : graph.suspectsFor(path, active);
+        for (final cause in causes) {
+          culprits.add(cause);
+          errors.putIfAbsent(cause, () => error);
         }
       }
       if (culprits.isEmpty) break;
@@ -162,7 +168,10 @@ final class StageRunner({
           analyzer.stage(path, file.content);
         }
       }
-      if (heldBack[path]!.isEmpty) heldBack.remove(path);
+      if (heldBack[path]!.isEmpty) {
+        heldBack.remove(path);
+        errors.remove(path);
+      }
     }
   }
 
@@ -182,13 +191,16 @@ final class StageRunner({
     return staged.content == unit.content ? null : staged;
   }
 
-  /// The files whose errors grew compared to [before].
-  Future<Set<String>> _regressions(Map<String, List<String>> before) async {
+  /// The files whose errors grew compared to [before], each with its first new
+  /// error.
+  Future<Map<String, String>> _regressions(
+    Map<String, List<String>> before,
+  ) async {
     await analyzer.applyStagedChanges();
     final after = await analyzer.errors();
     return {
       for (final MapEntry(:key, :value) in after.entries)
-        if (newSignatures(before[key] ?? const [], value).isNotEmpty) key,
+        key: ?newSignatures(before[key] ?? const [], value).firstOrNull,
     };
   }
 
@@ -204,6 +216,7 @@ final class TransformResult({
   required final Map<String, String> finalContent,
   required final Map<String, Set<String>> passesByFile,
   required final Map<String, Set<String>> heldBack,
+  required final Map<String, String> heldBackErrors,
   required final List<String> pinned,
 }) {
   /// Project-relative, forward-slash form of [path], for output.

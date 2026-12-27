@@ -750,10 +750,16 @@ final class const ModernizePipeline({
     _reportHeldBack(result);
   }
 
-  void _reportHeldBack(TransformResult result) => reporter.heldBack({
-    for (final MapEntry(:key, :value) in result.heldBack.entries)
-      _relative(key): value,
-  });
+  void _reportHeldBack(TransformResult result) => reporter.heldBack(
+    {
+      for (final MapEntry(:key, :value) in result.heldBack.entries)
+        _relative(key): value,
+    },
+    errors: {
+      for (final MapEntry(:key, :value) in result.heldBackErrors.entries)
+        _relative(key): value,
+    },
+  );
 
   void _reportSkipped(TransformResult result, ProjectAnalyzer analyzer) {
     if (result.pinned.isNotEmpty) {

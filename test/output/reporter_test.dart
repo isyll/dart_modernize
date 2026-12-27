@@ -12,6 +12,25 @@ import 'package:test/test.dart';
 
 void main() {
   group('no-color mode', () {
+    test('heldBack: names the error each file would have caused', () {
+      final out = StringBuffer();
+      makeNoColor(out: out).heldBack(
+        {
+          'lib/a.dart': {'dot-shorthands'},
+          'lib/b.dart': {'cascades'},
+        },
+        errors: {'lib/a.dart': 'undefined_class: Undefined class.'},
+      );
+      expect(
+        out.toString(),
+        contains(
+          '  lib/a.dart  [dot-shorthands]\n'
+          '    - undefined_class: Undefined class.\n'
+          '  lib/b.dart  [cascades]\n',
+        ),
+      );
+    });
+
     test('renderDiff: no ANSI escape codes in output', () {
       final out = StringBuffer();
       final diffText = unifiedDiff(
