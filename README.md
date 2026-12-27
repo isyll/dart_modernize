@@ -8,7 +8,7 @@
 [![sdk](https://img.shields.io/badge/dart-%3E%3D3.13-0175C2.svg)](https://dart.dev)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<img src="https://raw.githubusercontent.com/isyll/dart_modernize/main/doc/hero.svg" width="760" alt="A 26-line Dart file shrinks to 12 lines. The empty space left behind reads: this space used to be code.">
+<img src="https://raw.githubusercontent.com/isyll/dart_modernize/main/doc/hero.svg" width="760" alt="A 26-line Dart file shrinks to 12 lines. The removed code piles up at the bottom, under the words: this space used to be code.">
 
 </div>
 
@@ -46,20 +46,13 @@ There are 28 of these. [See them all, with examples and the cases each one refus
 
 ## Flutter people, this one's for you
 
-```diff
- Container(
--  alignment: Alignment.centerLeft,
--  padding: const EdgeInsets.symmetric(horizontal: 8),
--  margin: EdgeInsets.only(left: wide ? 4 : 8),
-+  alignment: .centerLeft,
-+  padding: const .symmetric(horizontal: 8),
-+  margin: .only(left: wide ? 4 : 8),
-   decoration: BoxDecoration(
--    borderRadius: BorderRadius.circular(20),
-+    borderRadius: .circular(20),
-   ),
- )
-```
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/isyll/dart_modernize/main/doc/flutter.svg" width="760" alt="In a Flutter widget, Alignment.centerLeft becomes .centerLeft, EdgeInsets.symmetric becomes .symmetric, and BorderRadius.circular becomes .circular. Seven type names fall to the bottom under the words: Flutter already knew.">
+
+</div>
+
+The parameter already says which type it takes, so writing it again tells nobody anything.
 
 On a Flutter workspace of 303 files, one run removed 2,411 lines, wrote 1,075, and added zero analyzer errors.
 

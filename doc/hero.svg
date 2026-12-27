@@ -1,173 +1,295 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 582" width="760" height="582" role="img" aria-label="A 26-line Dart file shrinks to 12 lines">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 582" width="760" height="582" role="img" aria-label="track.dart goes from 26 lines to 12 lines">
 <style>
-text { font-family: "Fira Code", "JetBrains Mono", Consolas, Menlo, monospace; font-size: 14px; fill: #d9e2ec; white-space: pre }
-.keyword { fill: #7ab8ff } .type { fill: #6fdcc0 } .string { fill: #ffc56b }
-.kept { transform: translate(var(--x), var(--y)); animation: move 13s infinite cubic-bezier(.6, 0, .2, 1) }
-.gone { opacity: 0; animation: leave 13s infinite }
-.added { animation: arrive 13s infinite }
-.was { opacity: 0; animation: was 13s infinite }
-.note { font-family: system-ui, "Segoe UI", sans-serif; font-weight: 700; font-size: 30px; fill: #ff8a5c }
-.small { font-size: 13px; fill: #8296ab }
-.all { animation: loop 13s infinite }
-@keyframes move { 0%, 33% { transform: none } 45%, 97% { transform: translate(var(--x), var(--y)) } 97.1%, 100% { transform: none } }
-@keyframes leave { 0%, 14% { opacity: 1 } 19%, 28% { opacity: 1; fill: #ff6b4a } 34%, 97% { opacity: 0; fill: #ff6b4a } 97.1%, 100% { opacity: 1 } }
-@keyframes arrive { 0%, 42% { opacity: 0 } 48%, 97% { opacity: 1 } 97.1%, 100% { opacity: 0 } }
-@keyframes was { 0%, 36% { opacity: 1 } 40%, 97% { opacity: 0 } 97.1%, 100% { opacity: 1 } }
-@keyframes loop { 0%, 94% { opacity: 1 } 96.5%, 97.5% { opacity: 0 } 100% { opacity: 1 } }
-@media (prefers-reduced-motion: reduce) { .kept, .gone, .added, .was, .all { animation: none } }
+text { --c: #d9e2ec; font-family: "Fira Code", "JetBrains Mono", Consolas, Menlo, monospace; font-size: 14px; fill: var(--c); white-space: pre }
+.keyword { --c: #7ab8ff } .type { --c: #6fdcc0 } .string { --c: #ffc56b } .number { --c: #46586c }
+.kept, .gone, .added, .count, .note, .beam, .bar, .even, .odd, .all { animation: 10.5s infinite both }
+.kept { transform: translate(var(--x), var(--y)) }
+.gone, .note { transform-box: fill-box; transform-origin: center }
+.gone { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a }
+.name { --c: #8296ab; font-size: 13px }
+.count { --c: #8296ab; font-size: 13px; opacity: 0; animation-timing-function: step-end }
+.last { --c: #6fdcc0; font-weight: 700; opacity: 1 }
+.note { --c: #ff8a5c; font-family: system-ui, "Segoe UI", sans-serif; font-weight: 800; font-size: 42px; letter-spacing: -.5px; animation-name: note }
+.beam { opacity: 0; animation-name: beam }
+.bar { transform: scaleX(0.462); fill: #6fdcc0; animation-name: bar }
+.even { animation-name: even } .odd { animation-name: odd } .all { animation-name: shake }
+@keyframes k0 { 0% { transform: none } 4.15% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 9.39% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k2 { 0% { transform: none } 5.91% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 11.14% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k6 { 0% { transform: none } 9.42% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 14.66% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k9 { 0% { transform: none } 12.05% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 17.29% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k10 { 0% { transform: none } 12.93% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 18.17% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k11 { 0% { transform: none } 13.81% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 19.04% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k12 { 0% { transform: none } 14.68% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 19.92% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k13 { 0% { transform: none } 15.56% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 20.8% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k14 { 0% { transform: none } 16.44% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 21.68% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k16 { 0% { transform: none } 18.19% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 23.43% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k18 { 0% { transform: none } 19.95% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 25.19% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k19 { 0% { transform: none } 20.83% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 26.07% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k23 { 0% { transform: none } 24.34% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 29.58% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes k24 { 0% { transform: none } 25.22% { transform: none; animation-timing-function: cubic-bezier(.3, 1.25, .5, 1) } 30.45% { transform: translate(var(--x), var(--y)) } 93.33% { transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(.6, 0, .2, 1) } 100% { transform: none } }
+@keyframes a2 { 0% { opacity: 0; fill: #fff; transform: translateY(9px) } 12.27% { opacity: 0; fill: #fff; transform: translateY(9px) } 14.37% { opacity: 1; fill: #fff; transform: none } 20.85% { opacity: 1; fill: var(--c) } 91.43% { opacity: 1; fill: var(--c) } 93.81% { opacity: 0; fill: var(--c) } 100% { opacity: 0; fill: var(--c) } }
+@keyframes a4 { 0% { opacity: 0; fill: #fff; transform: translateY(9px) } 15.79% { opacity: 0; fill: #fff; transform: translateY(9px) } 17.88% { opacity: 1; fill: #fff; transform: none } 24.36% { opacity: 1; fill: var(--c) } 91.43% { opacity: 1; fill: var(--c) } 93.81% { opacity: 0; fill: var(--c) } 100% { opacity: 0; fill: var(--c) } }
+@keyframes a5 { 0% { opacity: 0; fill: #fff; transform: translateY(9px) } 17.54% { opacity: 0; fill: #fff; transform: translateY(9px) } 19.64% { opacity: 1; fill: #fff; transform: none } 26.11% { opacity: 1; fill: var(--c) } 91.43% { opacity: 1; fill: var(--c) } 93.81% { opacity: 0; fill: var(--c) } 100% { opacity: 0; fill: var(--c) } }
+@keyframes a6 { 0% { opacity: 0; fill: #fff; transform: translateY(9px) } 19.3% { opacity: 0; fill: #fff; transform: translateY(9px) } 21.39% { opacity: 1; fill: #fff; transform: none } 27.87% { opacity: 1; fill: var(--c) } 91.43% { opacity: 1; fill: var(--c) } 93.81% { opacity: 0; fill: var(--c) } 100% { opacity: 0; fill: var(--c) } }
+@keyframes a7 { 0% { opacity: 0; fill: #fff; transform: translateY(9px) } 21.05% { opacity: 0; fill: #fff; transform: translateY(9px) } 23.15% { opacity: 1; fill: #fff; transform: none } 29.62% { opacity: 1; fill: var(--c) } 91.43% { opacity: 1; fill: var(--c) } 93.81% { opacity: 0; fill: var(--c) } 100% { opacity: 0; fill: var(--c) } }
+@keyframes a9 { 0% { opacity: 0; fill: #fff; transform: translateY(9px) } 23.69% { opacity: 0; fill: #fff; transform: translateY(9px) } 25.78% { opacity: 1; fill: #fff; transform: none } 32.26% { opacity: 1; fill: var(--c) } 91.43% { opacity: 1; fill: var(--c) } 93.81% { opacity: 0; fill: var(--c) } 100% { opacity: 0; fill: var(--c) } }
+@keyframes a11 { 0% { opacity: 0; fill: #fff; transform: translateY(9px) } 28.07% { opacity: 0; fill: #fff; transform: translateY(9px) } 30.17% { opacity: 1; fill: #fff; transform: none } 36.65% { opacity: 1; fill: var(--c) } 91.43% { opacity: 1; fill: var(--c) } 93.81% { opacity: 0; fill: var(--c) } 100% { opacity: 0; fill: var(--c) } }
+@keyframes g0 { 0% { transform: none; fill: var(--c) } 3.05% { transform: none; fill: var(--c); animation-timing-function: ease-out } 4.19% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 11.26% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 12.12% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 12.97% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 20.78% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g1 { 0% { transform: none; fill: var(--c) } 3.93% { transform: none; fill: var(--c); animation-timing-function: ease-out } 5.07% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 11.99% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 12.85% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 13.71% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 21.52% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g2 { 0% { transform: none; fill: var(--c) } 4.8% { transform: none; fill: var(--c); animation-timing-function: ease-out } 5.95% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 12.72% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 13.58% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 14.44% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 22.25% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g3 { 0% { transform: none; fill: var(--c) } 6.56% { transform: none; fill: var(--c); animation-timing-function: ease-out } 7.7% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 10.8% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 11.65% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 12.51% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 20.32% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g4 { 0% { transform: none; fill: var(--c) } 6.56% { transform: none; fill: var(--c); animation-timing-function: ease-out } 7.7% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 10.05% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 10.91% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 11.77% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 19.58% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g5 { 0% { transform: none; fill: var(--c) } 6.56% { transform: none; fill: var(--c); animation-timing-function: ease-out } 7.7% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 14.17% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 15.03% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 15.89% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 23.7% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g6 { 0% { transform: none; fill: var(--c) } 6.56% { transform: none; fill: var(--c); animation-timing-function: ease-out } 7.7% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 9.58% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 10.43% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 11.29% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 19.1% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g7 { 0% { transform: none; fill: var(--c) } 6.56% { transform: none; fill: var(--c); animation-timing-function: ease-out } 7.7% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 10.45% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 11.31% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 12.16% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 19.97% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g8 { 0% { transform: none; fill: var(--c) } 7.44% { transform: none; fill: var(--c); animation-timing-function: ease-out } 8.58% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 14.89% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 15.75% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 16.61% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 24.42% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g9 { 0% { transform: none; fill: var(--c) } 9.19% { transform: none; fill: var(--c); animation-timing-function: ease-out } 10.34% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 16.32% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 17.18% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 18.04% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 25.85% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g10 { 0% { transform: none; fill: var(--c) } 9.19% { transform: none; fill: var(--c); animation-timing-function: ease-out } 10.34% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 13.74% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 14.6% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 15.45% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 23.26% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g11 { 0% { transform: none; fill: var(--c) } 10.07% { transform: none; fill: var(--c); animation-timing-function: ease-out } 11.21% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 14.9% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 15.76% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 16.62% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 24.43% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g12 { 0% { transform: none; fill: var(--c) } 10.95% { transform: none; fill: var(--c); animation-timing-function: ease-out } 12.09% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 17.73% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 18.59% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 19.44% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 27.25% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g13 { 0% { transform: none; fill: var(--c) } 11.83% { transform: none; fill: var(--c); animation-timing-function: ease-out } 12.97% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 18.42% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 19.28% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 20.14% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 27.95% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g14 { 0% { transform: none; fill: var(--c) } 11.83% { transform: none; fill: var(--c); animation-timing-function: ease-out } 12.97% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 16.92% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 17.78% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 18.64% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 26.45% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g15 { 0% { transform: none; fill: var(--c) } 12.7% { transform: none; fill: var(--c); animation-timing-function: ease-out } 13.85% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 19.11% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 19.97% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 20.83% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 28.64% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g16 { 0% { transform: none; fill: var(--c) } 13.58% { transform: none; fill: var(--c); animation-timing-function: ease-out } 14.72% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 19.8% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 20.65% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 21.51% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 29.32% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g17 { 0% { transform: none; fill: var(--c) } 13.58% { transform: none; fill: var(--c); animation-timing-function: ease-out } 14.72% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 18.93% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 19.78% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 20.64% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 28.45% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g18 { 0% { transform: none; fill: var(--c) } 14.46% { transform: none; fill: var(--c); animation-timing-function: ease-out } 15.6% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 20.47% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 21.33% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 22.19% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 30% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g19 { 0% { transform: none; fill: var(--c) } 15.34% { transform: none; fill: var(--c); animation-timing-function: ease-out } 16.48% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 20.91% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 21.77% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 22.63% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 30.44% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g20 { 0% { transform: none; fill: var(--c) } 17.09% { transform: none; fill: var(--c); animation-timing-function: ease-out } 18.24% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 22.44% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 23.29% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 24.15% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 31.96% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g21 { 0% { transform: none; fill: var(--c) } 17.97% { transform: none; fill: var(--c); animation-timing-function: ease-out } 19.11% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 23.07% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 23.92% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 24.78% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 32.59% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g22 { 0% { transform: none; fill: var(--c) } 17.97% { transform: none; fill: var(--c); animation-timing-function: ease-out } 19.11% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 23.77% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 24.63% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 25.48% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 33.29% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g23 { 0% { transform: none; fill: var(--c) } 18.85% { transform: none; fill: var(--c); animation-timing-function: ease-out } 19.99% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 23.68% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 24.54% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 25.39% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 33.2% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g24 { 0% { transform: none; fill: var(--c) } 19.73% { transform: none; fill: var(--c); animation-timing-function: ease-out } 20.87% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 24.27% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 25.13% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 25.99% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 33.8% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g25 { 0% { transform: none; fill: var(--c) } 21.48% { transform: none; fill: var(--c); animation-timing-function: ease-out } 22.62% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 25.37% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 26.23% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 27.09% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 34.9% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g26 { 0% { transform: none; fill: var(--c) } 21.48% { transform: none; fill: var(--c); animation-timing-function: ease-out } 22.62% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 27.49% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 28.35% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 29.21% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 37.02% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g27 { 0% { transform: none; fill: var(--c) } 21.48% { transform: none; fill: var(--c); animation-timing-function: ease-out } 22.62% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 27.7% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 28.55% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 29.41% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 37.22% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g28 { 0% { transform: none; fill: var(--c) } 22.36% { transform: none; fill: var(--c); animation-timing-function: ease-out } 23.5% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 25.85% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 26.71% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 27.57% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 35.38% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g29 { 0% { transform: none; fill: var(--c) } 22.36% { transform: none; fill: var(--c); animation-timing-function: ease-out } 23.5% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 28.77% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 29.63% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 30.48% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 38.29% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g30 { 0% { transform: none; fill: var(--c) } 23.24% { transform: none; fill: var(--c); animation-timing-function: ease-out } 24.38% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 29.84% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 30.69% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 31.55% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 39.36% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes g31 { 0% { transform: none; fill: var(--c) } 23.24% { transform: none; fill: var(--c); animation-timing-function: ease-out } 24.38% { transform: translate(0, -5px) rotate(0deg); fill: #ff7a4d; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 26.25% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #ff7a4d; animation-timing-function: ease-out } 27.11% { transform: translate(var(--x), calc(var(--y) - 9px)) rotate(var(--r)); animation-timing-function: ease-in } 27.97% { transform: translate(var(--x), var(--y)) rotate(var(--r)) } 35.78% { fill: #52657a } 91.43% { transform: translate(var(--x), var(--y)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: ease-in } 95.24% { transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); fill: #52657a; opacity: 1; animation-timing-function: step-end } 95.71% { transform: none; fill: var(--c); opacity: 0 } 100% { transform: none; fill: var(--c); opacity: 1 } }
+@keyframes c0 { 0% { opacity: 1 } 6.56% { opacity: 0 } 96.19% { opacity: 1 } 100% { opacity: 1 } }
+@keyframes c1 { 0% { opacity: 0 } 6.56% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c2 { 0% { opacity: 0 } 6.56% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c3 { 0% { opacity: 0 } 6.56% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c4 { 0% { opacity: 0 } 6.56% { opacity: 1 } 9.19% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c5 { 0% { opacity: 0 } 9.19% { opacity: 1 } 10.07% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c6 { 0% { opacity: 0 } 10.07% { opacity: 1 } 11.83% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c7 { 0% { opacity: 0 } 11.83% { opacity: 1 } 13.58% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c8 { 0% { opacity: 0 } 13.58% { opacity: 1 } 15.34% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c9 { 0% { opacity: 0 } 15.34% { opacity: 1 } 17.97% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c10 { 0% { opacity: 0 } 17.97% { opacity: 1 } 21.48% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c11 { 0% { opacity: 0 } 21.48% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c12 { 0% { opacity: 0 } 21.48% { opacity: 1 } 22.36% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c13 { 0% { opacity: 0 } 22.36% { opacity: 1 } 23.24% { opacity: 0 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c14 { 0% { opacity: 0 } 23.24% { opacity: 1 } 96.19% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes note { 0% { opacity: 0; transform: scale(2.4) } 32.69% { opacity: 0; transform: scale(2.4); animation-timing-function: ease-in } 34.22% { opacity: 1; transform: none } 91.43% { opacity: 1; transform: none; animation-timing-function: ease-in } 95.24% { opacity: 1; transform: translateY(300px) } 95.33% { opacity: 0; transform: scale(2.4) } 100% { opacity: 0; transform: scale(2.4) } }
+@keyframes shake { 0% { transform: none } 34.22% { transform: none } 34.69% { transform: translateY(6px) } 35.45% { transform: translateY(-3px) } 36.31% { transform: none } 100% { transform: none } }
+@keyframes beam { 0% { opacity: 1; transform: translateY(46px); animation-timing-function: linear } 24.76% { opacity: 1; transform: translateY(582px); animation-timing-function: linear } 26.67% { opacity: 0; transform: translateY(672px); animation-timing-function: linear } 100% { opacity: 0; transform: translateY(672px); animation-timing-function: linear } }
+@keyframes bar { 0% { transform: none; fill: #ff8a5c } 26.67% { transform: scaleX(0.462); fill: #ff8a5c } 32.38% { transform: scaleX(0.462); fill: #6fdcc0 } 91.43% { transform: scaleX(0.462); fill: #6fdcc0 } 100% { transform: none; fill: #ff8a5c } }
+@keyframes even { 0% { transform: none } 34.22% { transform: none; animation-timing-function: ease-out } 35.74% { transform: translateY(-16px); animation-timing-function: ease-in } 37.45% { transform: none } 100% { transform: none } }
+@keyframes odd { 0% { transform: none } 34.22% { transform: none; animation-timing-function: ease-out } 35.74% { transform: translateY(-9px); animation-timing-function: ease-in } 37.45% { transform: none } 100% { transform: none } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
 </style>
-<rect width="760" height="582" rx="14" fill="#101722"/>
-<path d="M0 46H760" stroke="#223044"/>
+<defs>
+<clipPath id="card"><rect width="760" height="582" rx="14"/></clipPath>
+<linearGradient id="trail" x2="0" y2="1"><stop stop-color="#ff8a5c" stop-opacity="0"/><stop offset="1" stop-color="#ff8a5c" stop-opacity=".28"/></linearGradient>
+</defs>
+<g clip-path="url(#card)">
+<rect width="760" height="582" fill="#101722"/>
+<path d="M0 46H760" stroke="#223044" stroke-width="2"/>
+<rect class="bar" y="45" width="760" height="2"/>
+<text x="24" y="29" class="name">lib/track.dart</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c0">26 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c1">25 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c2">24 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c3">23 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c4">22 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c5">21 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c6">20 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c7">19 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c8">18 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c9">17 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c10">16 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c11">15 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c12">14 lines</text>
+<text x="736" y="29" text-anchor="end" class="count" style="animation-name:c13">13 lines</text>
+<text x="736" y="29" text-anchor="end" class="count last" style="animation-name:c14">12 lines</text>
 <g class="all">
-<text x="32.0" y="29" class="small">lib/track.dart</text>
-<text x="728.0" y="29" class="small was" text-anchor="end">26 lines</text>
-<text x="728.0" y="29" class="small added" text-anchor="end">12 lines</text>
-<text x="82.4" y="112" class="gone type" textLength="42" lengthAdjust="spacingAndGlyphs">Track</text>
-<text x="132.8" y="112" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
-<text x="48.8" y="131" class="gone keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
-<text x="99.2" y="131" class="gone type" textLength="50.4" lengthAdjust="spacingAndGlyphs">String</text>
-<text x="158" y="131" class="gone" textLength="42" lengthAdjust="spacingAndGlyphs">title</text>
-<text x="200" y="131" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
-<text x="48.8" y="150" class="gone keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
-<text x="99.2" y="150" class="gone type" textLength="67.2" lengthAdjust="spacingAndGlyphs">Duration</text>
-<text x="174.8" y="150" class="gone" textLength="50.4" lengthAdjust="spacingAndGlyphs">length</text>
-<text x="225.2" y="150" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
-<text x="233.6" y="188" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">this</text>
-<text x="267.2" y="188" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
-<text x="334.4" y="188" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">this</text>
-<text x="368" y="188" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
-<text x="452" y="188" class="gone type" textLength="67.2" lengthAdjust="spacingAndGlyphs">Duration</text>
-<text x="32" y="207" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
-<text x="233.6" y="245" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
-<text x="65.6" y="283" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">case</text>
-<text x="107.6" y="283" class="gone type" textLength="33.6" lengthAdjust="spacingAndGlyphs">Mood</text>
-<text x="183.2" y="283" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">:</text>
-<text x="82.4" y="302" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
-<text x="183.2" y="302" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
-<text x="65.6" y="321" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">case</text>
-<text x="107.6" y="321" class="gone type" textLength="33.6" lengthAdjust="spacingAndGlyphs">Mood</text>
-<text x="183.2" y="321" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">:</text>
-<text x="82.4" y="340" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
-<text x="200" y="340" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
-<text x="48.8" y="359" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
-<text x="401.6" y="416" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
-<text x="48.8" y="435" class="gone keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
-<text x="99.2" y="435" class="gone" textLength="50.4" lengthAdjust="spacingAndGlyphs">tracks</text>
-<text x="158" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
-<text x="242" y="435" class="gone keyword" textLength="16.8" lengthAdjust="spacingAndGlyphs">if</text>
-<text x="267.2" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">(</text>
-<text x="275.6" y="435" class="gone" textLength="33.6" lengthAdjust="spacingAndGlyphs">next</text>
-<text x="317.6" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">!</text>
-<text x="326" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">=</text>
-<text x="342.8" y="435" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs">null</text>
-<text x="376.4" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">)</text>
-<text x="48.8" y="454" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
-<text x="107.6" y="454" class="gone" textLength="50.4" lengthAdjust="spacingAndGlyphs">tracks</text>
-<text x="158" y="454" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
-<text x="32" y="473" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
-<text x="242" y="511" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">{</text>
-<text x="48.8" y="530" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs">return</text>
-<text x="107.6" y="530" class="gone type" textLength="42" lengthAdjust="spacingAndGlyphs">Track</text>
-<text x="300.8" y="530" class="gone string" textLength="8.4" lengthAdjust="spacingAndGlyphs">'</text>
-<text x="317.6" y="530" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">+</text>
-<text x="32" y="549" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs">}</text>
-<text x="32" y="74" class="kept keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">enum</text>
-<text x="74" y="74" class="kept type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">Mood</text>
-<text x="116" y="74" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">{</text>
-<text x="132.8" y="74" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">calm</text>
-<text x="166.4" y="74" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">,</text>
-<text x="183.2" y="74" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">loud</text>
-<text x="225.2" y="74" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">}</text>
-<text x="32" y="112" class="kept keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:0px">class</text>
-<text x="48.8" y="188" class="kept keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">const</text>
-<text x="99.2" y="188" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">Track</text>
-<text x="141.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">(</text>
-<text x="149.6" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">{</text>
-<text x="158" y="188" class="kept keyword" textLength="67.2" lengthAdjust="spacingAndGlyphs" style="--x:33.6px;--y:-76px">required</text>
-<text x="275.6" y="188" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:100.8px;--y:-76px">title</text>
-<text x="317.6" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:100.8px;--y:-76px">,</text>
-<text x="376.4" y="188" class="kept" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="--x:184.8px;--y:-76px">length</text>
-<text x="435.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:184.8px;--y:-76px">=</text>
-<text x="519.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">.</text>
-<text x="527.6" y="188" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">zero</text>
-<text x="561.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">}</text>
-<text x="569.6" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">)</text>
-<text x="578" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:117.6px;--y:-76px">;</text>
-<text x="32" y="245" class="kept type" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">String</text>
-<text x="90.8" y="245" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">label</text>
-<text x="132.8" y="245" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">(</text>
-<text x="141.2" y="245" class="kept type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">Mood</text>
-<text x="183.2" y="245" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">mood</text>
-<text x="216.8" y="245" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-95px">)</text>
-<text x="48.8" y="264" class="kept keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">switch</text>
-<text x="107.6" y="264" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">(</text>
-<text x="116" y="264" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">mood</text>
-<text x="149.6" y="264" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">)</text>
-<text x="166.4" y="264" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:210px;--y:-114px">{</text>
-<text x="141.2" y="283" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-92.4px;--y:-114px">.</text>
-<text x="149.6" y="283" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:-92.4px;--y:-114px">calm</text>
-<text x="141.2" y="302" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-133px">'</text>
-<text x="149.6" y="302" class="kept string" textLength="25.2" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-133px">shh</text>
-<text x="174.8" y="302" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-133px">'</text>
-<text x="141.2" y="321" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-92.4px;--y:-133px">.</text>
-<text x="149.6" y="321" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:-92.4px;--y:-133px">loud</text>
-<text x="141.2" y="340" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-152px">'</text>
-<text x="149.6" y="340" class="kept string" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-152px">party</text>
-<text x="191.6" y="340" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:-16.8px;--y:-152px">'</text>
-<text x="32" y="378" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">}</text>
-<text x="32" y="416" class="kept type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">List</text>
-<text x="65.6" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">&lt;</text>
-<text x="74" y="416" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">Track</text>
-<text x="116" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">&gt;</text>
-<text x="132.8" y="416" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">queue</text>
-<text x="174.8" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">(</text>
-<text x="183.2" y="416" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">Track</text>
-<text x="233.6" y="416" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">first</text>
-<text x="275.6" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">,</text>
-<text x="292.4" y="416" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">Track</text>
-<text x="334.4" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">?</text>
-<text x="351.2" y="416" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">next</text>
-<text x="384.8" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-171px">)</text>
-<text x="174.8" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:252px;--y:-190px">[</text>
-<text x="183.2" y="435" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:252px;--y:-190px">first</text>
-<text x="225.2" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:252px;--y:-190px">,</text>
-<text x="393.2" y="435" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:109.2px;--y:-190px">next</text>
-<text x="426.8" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:109.2px;--y:-190px">]</text>
-<text x="435.2" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:109.2px;--y:-190px">;</text>
-<text x="32" y="511" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">Track</text>
-<text x="82.4" y="511" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">intro</text>
-<text x="124.4" y="511" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">(</text>
-<text x="132.8" y="511" class="kept type" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">String</text>
-<text x="191.6" y="511" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">name</text>
-<text x="225.2" y="511" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:0px;--y:-228px">)</text>
-<text x="149.6" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">(</text>
-<text x="158" y="530" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">title</text>
-<text x="200" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">:</text>
-<text x="216.8" y="530" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">'</text>
-<text x="225.2" y="530" class="kept string" textLength="42" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">Intro</text>
-<text x="275.6" y="530" class="kept string" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="--x:151.2px;--y:-247px">by</text>
-<text x="334.4" y="530" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="--x:126px;--y:-247px">name</text>
-<text x="368" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:134.4px;--y:-247px">)</text>
-<text x="376.4" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="--x:134.4px;--y:-247px">;</text>
-<text x="267.2" y="112" class="added keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
-<text x="317.6" y="112" class="added type" textLength="50.4" lengthAdjust="spacingAndGlyphs">String</text>
-<text x="435.2" y="112" class="added keyword" textLength="42" lengthAdjust="spacingAndGlyphs">final</text>
-<text x="485.6" y="112" class="added type" textLength="67.2" lengthAdjust="spacingAndGlyphs">Duration</text>
-<text x="233.6" y="150" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
-<text x="99.2" y="169" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
-<text x="166.4" y="169" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
-<text x="99.2" y="188" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
-<text x="183.2" y="188" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">,</text>
-<text x="40.4" y="207" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">;</text>
-<text x="401.6" y="245" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
-<text x="494" y="245" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">?</text>
-<text x="242" y="283" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs">=&gt;</text>
-<text x="267.2" y="283" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs">.</text>
-<text x="275.6" y="283" class="added keyword" textLength="25.2" lengthAdjust="spacingAndGlyphs">new</text>
-<text x="452" y="283" class="added string" textLength="8.4" lengthAdjust="spacingAndGlyphs">$</text>
-<text x="494" y="283" class="added string" textLength="8.4" lengthAdjust="spacingAndGlyphs">'</text>
-<g class="added">
-<text x="32.0" y="435.0" class="note">This space used to be code.</text>
+<text x="58" y="74" class="kept keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k0;--x:0px;--y:0px">enum</text>
+<text x="100" y="74" class="kept type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k0;--x:0px;--y:0px">Mood</text>
+<text x="142" y="74" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k0;--x:0px;--y:0px">{</text>
+<text x="158.8" y="74" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k0;--x:0px;--y:0px">calm</text>
+<text x="192.4" y="74" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k0;--x:0px;--y:0px">,</text>
+<text x="209.2" y="74" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k0;--x:0px;--y:0px">loud</text>
+<text x="251.2" y="74" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k0;--x:0px;--y:0px">}</text>
+<text x="58" y="112" class="kept keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k2;--x:0px;--y:0px">class</text>
+<text x="74.8" y="188" class="kept keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:33.6px;--y:-76px">const</text>
+<text x="125.2" y="188" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:33.6px;--y:-76px">Track</text>
+<text x="167.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:33.6px;--y:-76px">(</text>
+<text x="175.6" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:33.6px;--y:-76px">{</text>
+<text x="184" y="188" class="kept keyword" textLength="67.2" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:33.6px;--y:-76px">required</text>
+<text x="301.6" y="188" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:100.8px;--y:-76px">title</text>
+<text x="343.6" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:100.8px;--y:-76px">,</text>
+<text x="402.4" y="188" class="kept" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:184.8px;--y:-76px">length</text>
+<text x="461.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:184.8px;--y:-76px">=</text>
+<text x="545.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:117.6px;--y:-76px">.</text>
+<text x="553.6" y="188" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:117.6px;--y:-76px">zero</text>
+<text x="587.2" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:117.6px;--y:-76px">}</text>
+<text x="595.6" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:117.6px;--y:-76px">)</text>
+<text x="604" y="188" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k6;--x:117.6px;--y:-76px">;</text>
+<text x="58" y="245" class="kept type" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k9;--x:0px;--y:-95px">String</text>
+<text x="116.8" y="245" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k9;--x:0px;--y:-95px">label</text>
+<text x="158.8" y="245" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k9;--x:0px;--y:-95px">(</text>
+<text x="167.2" y="245" class="kept type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k9;--x:0px;--y:-95px">Mood</text>
+<text x="209.2" y="245" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k9;--x:0px;--y:-95px">mood</text>
+<text x="242.8" y="245" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k9;--x:0px;--y:-95px">)</text>
+<text x="74.8" y="264" class="kept keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k10;--x:210px;--y:-114px">switch</text>
+<text x="133.6" y="264" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k10;--x:210px;--y:-114px">(</text>
+<text x="142" y="264" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k10;--x:210px;--y:-114px">mood</text>
+<text x="175.6" y="264" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k10;--x:210px;--y:-114px">)</text>
+<text x="192.4" y="264" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k10;--x:210px;--y:-114px">{</text>
+<text x="167.2" y="283" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k11;--x:-92.4px;--y:-114px">.</text>
+<text x="175.6" y="283" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k11;--x:-92.4px;--y:-114px">calm</text>
+<text x="167.2" y="302" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k12;--x:-16.8px;--y:-133px">'</text>
+<text x="175.6" y="302" class="kept string" textLength="25.2" lengthAdjust="spacingAndGlyphs" style="animation-name:k12;--x:-16.8px;--y:-133px">shh</text>
+<text x="200.8" y="302" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k12;--x:-16.8px;--y:-133px">'</text>
+<text x="167.2" y="321" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k13;--x:-92.4px;--y:-133px">.</text>
+<text x="175.6" y="321" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k13;--x:-92.4px;--y:-133px">loud</text>
+<text x="167.2" y="340" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k14;--x:-16.8px;--y:-152px">'</text>
+<text x="175.6" y="340" class="kept string" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k14;--x:-16.8px;--y:-152px">party</text>
+<text x="217.6" y="340" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k14;--x:-16.8px;--y:-152px">'</text>
+<text x="58" y="378" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k16;--x:0px;--y:-171px">}</text>
+<text x="58" y="416" class="kept type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">List</text>
+<text x="91.6" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">&lt;</text>
+<text x="100" y="416" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">Track</text>
+<text x="142" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">&gt;</text>
+<text x="158.8" y="416" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">queue</text>
+<text x="200.8" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">(</text>
+<text x="209.2" y="416" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">Track</text>
+<text x="259.6" y="416" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">first</text>
+<text x="301.6" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">,</text>
+<text x="318.4" y="416" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">Track</text>
+<text x="360.4" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">?</text>
+<text x="377.2" y="416" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">next</text>
+<text x="410.8" y="416" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k18;--x:0px;--y:-171px">)</text>
+<text x="200.8" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k19;--x:252px;--y:-190px">[</text>
+<text x="209.2" y="435" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k19;--x:252px;--y:-190px">first</text>
+<text x="251.2" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k19;--x:252px;--y:-190px">,</text>
+<text x="419.2" y="435" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k19;--x:109.2px;--y:-190px">next</text>
+<text x="452.8" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k19;--x:109.2px;--y:-190px">]</text>
+<text x="461.2" y="435" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k19;--x:109.2px;--y:-190px">;</text>
+<text x="58" y="511" class="kept type" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k23;--x:0px;--y:-228px">Track</text>
+<text x="108.4" y="511" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k23;--x:0px;--y:-228px">intro</text>
+<text x="150.4" y="511" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k23;--x:0px;--y:-228px">(</text>
+<text x="158.8" y="511" class="kept type" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k23;--x:0px;--y:-228px">String</text>
+<text x="217.6" y="511" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k23;--x:0px;--y:-228px">name</text>
+<text x="251.2" y="511" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k23;--x:0px;--y:-228px">)</text>
+<text x="175.6" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k24;--x:151.2px;--y:-247px">(</text>
+<text x="184" y="530" class="kept" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k24;--x:151.2px;--y:-247px">title</text>
+<text x="226" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k24;--x:151.2px;--y:-247px">:</text>
+<text x="242.8" y="530" class="kept string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k24;--x:151.2px;--y:-247px">'</text>
+<text x="251.2" y="530" class="kept string" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:k24;--x:151.2px;--y:-247px">Intro</text>
+<text x="301.6" y="530" class="kept string" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:k24;--x:151.2px;--y:-247px">by</text>
+<text x="360.4" y="530" class="kept" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:k24;--x:126px;--y:-247px">name</text>
+<text x="394" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k24;--x:134.4px;--y:-247px">)</text>
+<text x="402.4" y="530" class="kept" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:k24;--x:134.4px;--y:-247px">;</text>
+<text x="293.2" y="112" class="added keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:a2;animation-delay:0.14s">final</text>
+<text x="343.6" y="112" class="added type" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:a2;animation-delay:0.16s">String</text>
+<text x="461.2" y="112" class="added keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:a2;animation-delay:0.21s">final</text>
+<text x="511.6" y="112" class="added type" textLength="67.2" lengthAdjust="spacingAndGlyphs" style="animation-name:a2;animation-delay:0.24s">Duration</text>
+<text x="259.6" y="150" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:a4;animation-delay:0.12s">=&gt;</text>
+<text x="125.2" y="169" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:a5;animation-delay:0.06s">=&gt;</text>
+<text x="192.4" y="169" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:a5;animation-delay:0.09s">,</text>
+<text x="125.2" y="188" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:a6;animation-delay:0.06s">=&gt;</text>
+<text x="209.2" y="188" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:a6;animation-delay:0.1s">,</text>
+<text x="66.4" y="207" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:a7;animation-delay:0.03s">;</text>
+<text x="427.6" y="245" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:a9;animation-delay:0.2s">=&gt;</text>
+<text x="520" y="245" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:a9;animation-delay:0.24s">?</text>
+<text x="268" y="283" class="added" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:a11;animation-delay:0.12s">=&gt;</text>
+<text x="293.2" y="283" class="added" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:a11;animation-delay:0.14s">.</text>
+<text x="301.6" y="283" class="added keyword" textLength="25.2" lengthAdjust="spacingAndGlyphs" style="animation-name:a11;animation-delay:0.14s">new</text>
+<text x="478" y="283" class="added string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:a11;animation-delay:0.22s">$</text>
+<text x="520" y="283" class="added string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:a11;animation-delay:0.24s">'</text>
+<text x="29.6" y="74" class="fixed number" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">1</text>
+<text x="29.6" y="93" class="fixed number" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">2</text>
+<text x="29.6" y="112" class="fixed number" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">3</text>
+<text x="29.6" y="131" class="fixed number" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">4</text>
+<text x="29.6" y="150" class="fixed number" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">5</text>
+<text x="29.6" y="169" class="fixed number" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">6</text>
+<text x="29.6" y="188" class="fixed number" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">7</text>
+<text x="29.6" y="207" class="fixed number" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">8</text>
+<text x="29.6" y="226" class="fixed number" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">9</text>
+<text x="21.2" y="245" class="fixed number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">10</text>
+<text x="21.2" y="264" class="fixed number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">11</text>
+<text x="21.2" y="283" class="fixed number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:none;">12</text>
+<g class="even">
+<text x="108.4" y="112" class="gone type" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:g0;--x:262.08px;--y:460.35px;--r:-10deg">Track</text>
+<text x="74.8" y="131" class="gone keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:g1;--x:248.12px;--y:437.61px;--r:22deg">final</text>
+<text x="184" y="131" class="gone" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:g1;--x:-93.69px;--y:444.95px;--r:0deg">title</text>
+<text x="74.8" y="150" class="gone keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:g2;--x:-62.66px;--y:425.36px;--r:-2deg">final</text>
+<text x="200.8" y="150" class="gone" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g2;--x:269.33px;--y:422.22px;--r:9deg">length</text>
+<text x="21.2" y="492" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g3;--x:222.97px;--y:80.2px;--r:33deg">23</text>
+<text x="360.4" y="188" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:g5;--x:171.96px;--y:386.32px;--r:6deg">this</text>
+<text x="478" y="188" class="gone type" textLength="67.2" lengthAdjust="spacingAndGlyphs" style="animation-name:g5;--x:169.28px;--y:383.56px;--r:-8deg">Duration</text>
+<text x="293.2" y="188" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g5;--x:160.37px;--y:376.9px;--r:-21deg">.</text>
+<text x="21.2" y="511" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g7;--x:101.22px;--y:53.91px;--r:-24deg">24</text>
+<text x="259.6" y="245" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g9;--x:273.22px;--y:319.23px;--r:19deg">{</text>
+<text x="21.2" y="454" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g11;--x:246.2px;--y:121.64px;--r:-2deg">21</text>
+<text x="133.6" y="283" class="gone type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:g12;--x:192.29px;--y:267.03px;--r:-23deg">Mood</text>
+<text x="108.4" y="302" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g13;--x:39.13px;--y:247.78px;--r:13deg">return</text>
+<text x="21.2" y="435" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g14;--x:220.58px;--y:122.15px;--r:57deg">20</text>
+<text x="91.6" y="321" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:g15;--x:199.82px;--y:223.96px;--r:24deg">case</text>
+<text x="108.4" y="340" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g16;--x:-95.93px;--y:203.63px;--r:-9deg">return</text>
+<text x="21.2" y="416" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g17;--x:45.4px;--y:128.57px;--r:22deg">19</text>
+<text x="21.2" y="397" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g19;--x:236.11px;--y:146.64px;--r:-21deg">18</text>
+<text x="125.2" y="435" class="gone" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:-35.95px;--y:102.56px;--r:-3deg">tracks</text>
+<text x="293.2" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:210.26px;--y:125.65px;--r:-25deg">(</text>
+<text x="352" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:261.7px;--y:139.95px;--r:-62deg">=</text>
+<text x="402.4" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:198.76px;--y:140.36px;--r:10deg">)</text>
+<text x="343.6" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:231.77px;--y:140.22px;--r:12deg">!</text>
+<text x="184" y="435" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:267.51px;--y:120.15px;--r:-62deg">=</text>
+<text x="133.6" y="454" class="gone" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g23;--x:280.1px;--y:76.81px;--r:10deg">tracks</text>
+<text x="58" y="473" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g24;--x:99.57px;--y:64.03px;--r:34deg">}</text>
+<text x="21.2" y="359" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g26;--x:272.53px;--y:170.34px;--r:-33deg">16</text>
+<text x="343.6" y="530" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g28;--x:238.72px;--y:35.12px;--r:-9deg">+</text>
+<text x="133.6" y="530" class="gone type" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:g28;--x:19.78px;--y:-8.1px;--r:-18deg">Track</text>
+<text x="21.2" y="321" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g29;--x:-7.97px;--y:193.64px;--r:40deg">14</text>
+<text x="58" y="549" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g31;--x:91.58px;--y:-40.27px;--r:-50deg">}</text>
 </g>
+<g class="odd">
+<text x="158.8" y="112" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g0;--x:127.63px;--y:463.35px;--r:10deg">{</text>
+<text x="125.2" y="131" class="gone type" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g1;--x:64.46px;--y:442.08px;--r:7deg">String</text>
+<text x="226" y="131" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g1;--x:-66.41px;--y:443.49px;--r:36deg">;</text>
+<text x="125.2" y="150" class="gone type" textLength="67.2" lengthAdjust="spacingAndGlyphs" style="animation-name:g2;--x:-112.92px;--y:409.71px;--r:13deg">Duration</text>
+<text x="251.2" y="150" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g2;--x:-93.69px;--y:414.09px;--r:46deg">;</text>
+<text x="21.2" y="530" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g4;--x:265.26px;--y:32.19px;--r:60deg">25</text>
+<text x="394" y="188" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g5;--x:51.18px;--y:386.79px;--r:-22deg">.</text>
+<text x="259.6" y="188" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:g5;--x:151.76px;--y:370.1px;--r:15deg">this</text>
+<text x="21.2" y="549" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g6;--x:64.32px;--y:14.53px;--r:43deg">26</text>
+<text x="58" y="207" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g8;--x:249.87px;--y:368.96px;--r:1deg">}</text>
+<text x="21.2" y="473" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g10;--x:67.65px;--y:76.21px;--r:32deg">22</text>
+<text x="91.6" y="283" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:g12;--x:115px;--y:277.45px;--r:-10deg">case</text>
+<text x="209.2" y="283" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g12;--x:261.03px;--y:278.06px;--r:14deg">:</text>
+<text x="209.2" y="302" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g13;--x:101.41px;--y:264.64px;--r:-56deg">;</text>
+<text x="133.6" y="321" class="gone type" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:g15;--x:248.48px;--y:223.84px;--r:-10deg">Mood</text>
+<text x="209.2" y="321" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g15;--x:-93.62px;--y:232.59px;--r:-42deg">:</text>
+<text x="226" y="340" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g16;--x:-95.79px;--y:215.11px;--r:0deg">;</text>
+<text x="74.8" y="359" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g18;--x:163.07px;--y:185.96px;--r:55deg">}</text>
+<text x="427.6" y="416" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g20;--x:160.95px;--y:158.58px;--r:30deg">{</text>
+<text x="268" y="435" class="gone keyword" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:281.86px;--y:129.97px;--r:2deg">if</text>
+<text x="301.6" y="435" class="gone" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:237.89px;--y:114.42px;--r:-23deg">next</text>
+<text x="368.8" y="435" class="gone keyword" textLength="33.6" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:287.05px;--y:123.52px;--r:-8deg">null</text>
+<text x="21.2" y="378" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g22;--x:203.64px;--y:153.5px;--r:68deg">17</text>
+<text x="74.8" y="435" class="gone keyword" textLength="42" lengthAdjust="spacingAndGlyphs" style="animation-name:g21;--x:278.8px;--y:93.04px;--r:21deg">final</text>
+<text x="184" y="454" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g23;--x:-0.32px;--y:83.47px;--r:62deg">;</text>
+<text x="74.8" y="454" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g23;--x:-62.32px;--y:75.33px;--r:-9deg">return</text>
+<text x="268" y="511" class="gone" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g25;--x:284.06px;--y:26.19px;--r:8deg">{</text>
+<text x="21.2" y="340" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g27;--x:101.69px;--y:183.95px;--r:-64deg">15</text>
+<text x="326.8" y="530" class="gone string" textLength="8.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g28;--x:267.82px;--y:34.32px;--r:-29deg">'</text>
+<text x="74.8" y="530" class="gone keyword" textLength="50.4" lengthAdjust="spacingAndGlyphs" style="animation-name:g28;--x:173.14px;--y:-17.16px;--r:15deg">return</text>
+<text x="21.2" y="302" class="gone number" textLength="16.8" lengthAdjust="spacingAndGlyphs" style="animation-name:g30;--x:69.89px;--y:223.25px;--r:29deg">13</text>
+</g>
+<text x="380" y="406.14" class="note" text-anchor="middle">This space used to be code.</text>
+</g>
+<g class="beam"><rect y="-90" width="760" height="90" fill="url(#trail)"/><rect y="-1" width="760" height="2" fill="#ffb08f"/></g>
 </g>
 </svg>
